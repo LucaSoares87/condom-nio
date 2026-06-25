@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Solicitação enviada</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="container">
+        <section class="card success">
+            <h1>Solicitação enviada com sucesso</h1>
+            <p>A administração do condomínio analisará o chamado e retornará em breve.</p>
+
+            {% if chamado %}
+                <p><strong>Número do chamado:</strong> {{ chamado.id }}</p>
+                <p><strong>Status:</strong> {{ chamado.status }}</p>
+            {% endif %}
+
+            <a class="link-button" href="/">Abrir novo chamado</a>
+        </section>
+    </main>
+</body>
+</html>

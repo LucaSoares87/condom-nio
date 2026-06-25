@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Central de Chamados do Condomínio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="container">
+        <section class="card">
+            <header class="header logo-header">
+                <img src="/static/images.png" alt="Logo Parque Lusitânia Condomínio I" class="logo">
+                <div>
+                    <h1>Central de Chamados do Condomínio</h1>
+                    <p>Registre solicitações de manutenção, atendimento, reclamações e agendamentos.</p>
+                </div>
+            </header>
+
+            <form action="/chamados" method="post" enctype="multipart/form-data" id="chamadoForm">
+                <h2>Identificação do morador</h2>
+
+                <div class="grid">
+                    <label>
+                        Nome completo *
+                        <input type="text" name="nome" required minlength="3">
+                    </label>
+
+                    <label>
+                        Bloco *
+                        <select name="bloco" required>
+                            <option value="">Selecione</option>
+                            <option>Bloco 1</option>
+                            <option>Bloco 2</option>
+                            <option>Bloco 3</option>
+                            <option>Bloco 4</option>
+                            <option>Bloco 5</option>
+                            <option>Bloco 6</option>
+                            <option>Bloco 7</option>
+                            <option>Bloco 8</option>
+                            <option>Bloco 9</option>
+                            <option>Bloco 10</option>
+                            <option>Bloco 11</option>
+                            <option>Bloco 12</option>
+                            <option>Bloco 13</option>
+                            <option>Bloco 14</option>
+                            <option>Bloco 15</option>
+                            <option>Bloco 16</option>
+                            <option>Bloco 17</option>
+                            <option>Bloco 18</option>
+                            <option>Bloco 19</option>
+                            <option>Bloco 20</option>
+                            <option>Bloco 21</option>
+                            <option>Bloco 22</option>
+                            <option>Bloco 23</option>
+                            <option>Bloco 24</option>
+                            <option>Bloco 25</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Apartamento *
+                        <input type="text" name="apartamento" required>
+                    </label>
+
+                    <label>
+                        Telefone / WhatsApp *
+                        <input type="text" name="telefone" required placeholder="(81) 99999-9999">
+                    </label>
+
+                    <label>
+                        E-mail
+                        <input type="email" name="email">
+                    </label>
+
+                    <label>
+                        Nível de urgência *
+                        <select name="urgencia" required>
+                            <option value="">Selecione</option>
+                            <option>Baixa</option>
+                            <option>Média</option>
+                            <option>Alta</option>
+                            <option>Emergencial</option>
+                        </select>
+                    </label>
+                </div>
+
+                <h2>Escolha do serviço</h2>
+
+                <label>
+                    Escolha o serviço *
+                    <select name="servico" id="servico" required>
+                        <option value="">Selecione</option>
+                        <option>Interfone</option>
+                        <option>Infraestrutura</option>
+                        <option>Reclame Aqui</option>
+                        <option>Portaria</option>
+                        <option>Elétrica</option>
+                        <option>Hidráulica</option>
+                        <option>Limpeza / Área Comum</option>
+                        <option>Segurança</option>
+                        <option>Outros</option>
+                    </select>
+                </label>
+
+                <section class="conditional" id="box-subcategoria">
+                    <label>
+                        Tipo do problema / ocorrência
+                        <select name="subcategoria" id="subcategoria">
+                            <option value="">Selecione</option>
+                        </select>
+                    </label>
+                </section>
+
+                <section class="conditional" id="box-agendamento">
+                    <h2>Agendar visita</h2>
+                    <p class="hint">Escolha apenas dias úteis. O sistema bloqueia sábado, domingo e datas passadas.</p>
+
+                    <div class="grid">
+                        <label>
+                            Data do agendamento
+                            <input type="date" name="data_agendamento" id="data_agendamento">
+                        </label>
+
+                        <label>
+                            Faixa de horário
+                            <select name="faixa_horario" id="faixa_horario">
+                                <option value="">Selecione</option>
+                                <option>Manhã</option>
+                                <option>Tarde</option>
+                            </select>
+                        </label>
+                    </div>
+                </section>
+
+                <section class="conditional" id="box-local">
+                    <label>
+                        Local exato do problema
+                        <select name="local_problema" id="local_problema">
+                            <option value="">Selecione</option>
+                            <option>Bloco</option>
+                            <option>Corredor</option>
+                            <option>Garagem</option>
+                            <option>Área comum</option>
+                            <option>Apartamento</option>
+                            <option>Outro</option>
+                        </select>
+                    </label>
+                </section>
+
+                <section class="conditional" id="box-retorno">
+                    <label>
+                        Deseja retorno?
+                        <select name="deseja_retorno" id="deseja_retorno">
+                            <option value="">Selecione</option>
+                            <option>Sim</option>
+                            <option>Não</option>
+                        </select>
+                    </label>
+
+                    <label id="box-melhor-contato">
+                        Melhor contato
+                        <input type="text" name="melhor_contato" id="melhor_contato" placeholder="Telefone ou e-mail">
+                    </label>
+                </section>
+
+                <section class="conditional" id="box-descricao">
+                    <label>
+                        Descreva o que houve
+                        <textarea name="descricao" id="descricao" rows="5"></textarea>
+                    </label>
+                </section>
+
+                <section class="conditional" id="box-foto">
+                    <label>
+                        Adicionar foto do problema
+                        <input type="file" name="foto" accept=".jpg,.jpeg,.png,.pdf">
+                    </label>
+                </section>
+
+                <button type="submit">Enviar Solicitação</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,173 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f3f5f7;
+    color: #1f2933;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+    margin: 32px auto;
+    padding: 0 16px;
+}
+
+.admin-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 32px auto;
+    padding: 0 16px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+.header {
+    margin-bottom: 24px;
+}
+
+h1 {
+    margin: 0 0 8px;
+    font-size: 30px;
+}
+
+h2 {
+    margin-top: 28px;
+    font-size: 20px;
+}
+
+p {
+    line-height: 1.5;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: inherit;
+    background: #ffffff;
+}
+
+textarea {
+    resize: vertical;
+}
+
+button,
+.link-button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 10px;
+    background: #1f4e79;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+button:hover,
+.link-button:hover {
+    background: #173b5c;
+}
+
+.conditional {
+    display: none;
+}
+
+.hint {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.success {
+    text-align: center;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #f8fafc;
+}
+
+@media (max-width: 700px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
+
+
+.logo-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.logo {
+    width: 120px;
+    max-width: 35%;
+    height: auto;
+}
+
+@media (max-width: 700px) {
+    .logo-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .logo {
+        width: 110px;
+        max-width: 100%;
+    }
+}

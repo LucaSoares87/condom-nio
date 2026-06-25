@@ -1,0 +1,7 @@
+.venv/
+.env
+condominio_chamados.db
+chamados.xlsx
+uploads/
+__pycache__/
+*.pyc

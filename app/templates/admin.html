@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel Administrativo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="admin-container">
+        <section class="card">
+            <header class="header">
+                <h1>Painel Administrativo</h1>
+                <p>Lista de chamados registrados pelos moradores.</p>
+            </header>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Data</th>
+                            <th>Morador</th>
+                            <th>Bloco/AP</th>
+                            <th>Serviço</th>
+                            <th>Subcategoria</th>
+                            <th>Urgência</th>
+                            <th>Status</th>
+                            <th>Descrição</th>
+                            <th>Foto</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for chamado in chamados %}
+                        <tr>
+                            <td>{{ chamado.id }}</td>
+                            <td>{{ chamado.criado_em.strftime('%d/%m/%Y %H:%M') }}</td>
+                            <td>{{ chamado.nome }}</td>
+                            <td>{{ chamado.bloco }} / {{ chamado.apartamento }}</td>
+                            <td>{{ chamado.servico }}</td>
+                            <td>{{ chamado.subcategoria or '-' }}</td>
+                            <td>{{ chamado.urgencia }}</td>
+                            <td>{{ chamado.status }}</td>
+                            <td>{{ chamado.descricao or '-' }}</td>
+                            <td>
+                                {% if chamado.foto_path %}
+                                    <a href="{{ chamado.foto_path }}" target="_blank">Ver arquivo</a>
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="10">Nenhum chamado registrado.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <a class="link-button" href="/admin/exportar-excel">Baixar planilha Excel</a>
+            <a class="link-button" href="/">Voltar ao formulário</a>
+        </section>
+    </main>
+</body>
+</html>
