@@ -108,13 +108,20 @@ def send_chamado_email(chamado: Chamado) -> None:
         print("Configuração de e-mail incompleta. E-mail não enviado.")
         return
 
-    message = EmailMessage()
-    message["Subject"] = f"Novo chamado #{chamado.id} - {chamado.servico} - {chamado.urgencia}"
-    message["From"] = email_from
-    message["To"] = email_to
-    message.set_content(build_email_body(chamado))
+    try:
+        message = EmailMessage()
+        message["Subject"] = f"Novo chamado #{chamado.id} - {chamado.servico} - {chamado.urgencia}"
+        message["From"] = email_from
+        message["To"] = email_to
+        message.set_content(build_email_body(chamado))
 
-    with smtplib.SMTP(smtp_host, smtp_port) as server:
-        server.starttls()
-        server.login(smtp_user, smtp_password)
-        server.send_message(message)
+        with smtplib.SMTP(smtp_host, smtp_port, timeout=10) as server:
+            server.starttls()
+            server.login(smtp_user, smtp_password)
+            server.send_message(message)
+
+    except Exception as erro:
+        print(f"Erro ao enviar e-mail: {erro}")
+
+
+        
